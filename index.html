@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cidade do Influenciador — Operação de Vendas com Creators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#070311;
+    --panel:#120825;
+    --panel-2:#170a2d;
+    --line:rgba(176,38,255,.22);
+    --neon:#B026FF;
+    --neon-2:#E14BFF;
+    --magenta:#FF3DCB;
+    --lav:#C8A8FF;
+    --lav-dim:#8f76c4;
+    --white:#F4EDFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(176,38,255,.22), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(255,61,203,.13), transparent 55%),
+      radial-gradient(900px 700px at 50% 118%, rgba(176,38,255,.15), transparent 60%),
+      var(--void);
+    color:var(--white);
+    line-height:1.45;
+    min-height:100vh;
+    padding:34px clamp(18px,4vw,52px) 0;
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1420px;margin:0 auto}
+
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;
+    padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line);
+  }
+  .brand .kicker{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--lav);margin-bottom:4px;
+  }
+  .brand .logo{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(34px,4.6vw,56px);letter-spacing:-.03em;line-height:1;
+    color:var(--white);
+    text-shadow:0 0 22px rgba(176,38,255,.55), 0 0 60px rgba(176,38,255,.22);
+    animation:pulse 4.5s ease-in-out infinite;
+  }
+  .brand .logo b{
+    color:var(--neon-2);
+  }
+  @keyframes pulse{0%,100%{text-shadow:0 0 20px rgba(176,38,255,.5),0 0 55px rgba(176,38,255,.2)}50%{text-shadow:0 0 30px rgba(225,75,255,.75),0 0 80px rgba(176,38,255,.35)}}
+  .brand .sub{
+    font-size:13px;color:var(--lav);margin-top:6px;max-width:460px;
+  }
+  .brand .sub b{color:var(--white)}
+  .stats{display:flex;gap:clamp(18px,2.6vw,40px);flex-wrap:wrap}
+  .stat .n{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(21px,2.6vw,30px);color:var(--neon-2);letter-spacing:-.02em;
+    text-shadow:0 0 18px rgba(225,75,255,.4);
+  }
+  .stat .l{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--lav-dim);margin-top:2px;max-width:130px}
+
+  /* ---------- OPERATION FLOW ---------- */
+  .section-label{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--lav-dim);margin-bottom:12px;
+  }
+  .flow{
+    display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:22px;
+  }
+  .step{
+    position:relative;
+    background:linear-gradient(180deg,var(--panel),var(--void));
+    border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px;
+  }
+  .step::after{
+    content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-55%);
+    color:var(--neon);font-weight:700;font-size:16px;z-index:2;
+    text-shadow:0 0 8px var(--neon);
+  }
+  .step:last-child::after{display:none}
+  .step .num{
+    font-family:'Space Mono',monospace;font-size:10px;color:var(--neon-2);
+    letter-spacing:.2em;margin-bottom:5px;
+  }
+  .step .t{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;
+    color:var(--white);line-height:1.2;margin-bottom:5px;
+  }
+  .step .d{font-size:10.5px;color:var(--lav-dim);line-height:1.35}
+
+  /* ---------- ENTRY PLAN ---------- */
+  .entry{
+    position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:center;
+    background:linear-gradient(120deg,#20103d,rgba(255,61,203,.07) 92%);
+    border:1.5px solid var(--magenta);border-radius:18px;
+    padding:24px 26px;margin-bottom:24px;
+    box-shadow:0 0 0 1px rgba(255,61,203,.25),0 18px 60px rgba(255,61,203,.18);
+  }
+  .entry-badge{
+    position:absolute;top:-11px;left:24px;
+    font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--void);background:var(--magenta);
+    padding:4px 12px;border-radius:20px;box-shadow:0 0 18px rgba(255,61,203,.7);
+  }
+  .entry-left{border-right:1px solid var(--line);padding-right:26px}
+  .entry .ey{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.24em;color:var(--lav-dim);text-transform:uppercase}
+  .entry .name{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:27px;letter-spacing:-.02em;
+    margin:3px 0;color:var(--magenta);text-shadow:0 0 20px rgba(255,61,203,.45);
+  }
+  .entry .verb{font-size:12px;color:var(--lav);margin-bottom:12px}
+  .entry .verb b{color:var(--magenta)}
+  .entry .price .val{color:var(--magenta);text-shadow:0 0 24px rgba(255,61,203,.5)}
+  .entry-right .feats{grid-template-columns:1fr 1fr;gap:7px 18px}
+  .entry-right .fit{margin-top:12px}
+
+  /* ---------- PLANS ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;margin-bottom:20px}
+  .plan{
+    position:relative;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--panel-2),var(--void) 85%);
+    border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;
+    transition:transform .25s ease;
+  }
+  .plan:hover{transform:translateY(-4px)}
+  .plan.feat{
+    border:1.5px solid var(--neon);
+    box-shadow:0 0 0 1px rgba(176,38,255,.3),0 18px 60px rgba(176,38,255,.28);
+    background:linear-gradient(180deg,#1d0d38,var(--void) 88%);
+  }
+  .badge{
+    position:absolute;top:-11px;right:18px;
+    font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--void);background:var(--neon-2);
+    padding:4px 11px;border-radius:20px;box-shadow:0 0 18px rgba(225,75,255,.7);
+  }
+  .plan .ey{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.24em;color:var(--lav-dim);text-transform:uppercase}
+  .plan .name{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:25px;
+    letter-spacing:-.02em;margin:3px 0 3px;color:var(--white);
+  }
+  .plan.feat .name{color:var(--neon-2);text-shadow:0 0 20px rgba(225,75,255,.45)}
+  .plan .verb{font-size:12px;color:var(--lav);margin-bottom:12px}
+  .plan .verb b{color:var(--magenta)}
+  .price{display:flex;align-items:baseline;gap:7px;font-family:'Space Mono',monospace}
+  .price .cur{font-size:14px;color:var(--lav)}
+  .price .val{font-size:38px;font-weight:700;color:var(--white);letter-spacing:-.03em}
+  .plan.feat .price .val{color:var(--neon-2);text-shadow:0 0 24px rgba(225,75,255,.5)}
+  .price .per{font-size:12px;color:var(--lav-dim)}
+  .comm-line{font-size:12px;color:var(--lav);margin-top:4px}
+  .comm-line b{color:var(--white);font-family:'Space Mono',monospace}
+  .divider{height:1px;background:var(--line);margin:13px 0}
+  .feats{list-style:none;display:grid;gap:5.5px}
+  .feats li{font-size:12px;color:var(--lav);position:relative;padding-left:16px;line-height:1.35}
+  .feats li::before{content:"›";position:absolute;left:0;top:0;color:var(--neon);font-weight:700}
+  .feats li strong{color:var(--white);font-weight:600}
+  .feats li.plus{color:var(--lav)}
+  .feats li.plus::before{content:"+";color:var(--magenta);font-size:13px}
+  .build{margin-top:auto;padding-top:13px}
+  .build .bl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--lav-dim);margin-bottom:6px}
+  .build .bv{font-size:12px;color:var(--white);line-height:1.45}
+  .fit{
+    margin-top:11px;font-size:10.5px;color:var(--lav-dim);font-style:italic;
+    border-top:1px dashed var(--line);padding-top:9px;
+  }
+
+  /* ---------- CLOSER ---------- */
+  .closer{
+    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(120deg,rgba(176,38,255,.14),rgba(255,61,203,.08));
+    border:1px solid var(--neon);border-radius:16px;padding:16px 22px;
+    box-shadow:inset 0 0 40px rgba(176,38,255,.08);
+  }
+  .closer .phrase{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:clamp(15px,1.8vw,19px);color:var(--white);max-width:640px;
+  }
+  .closer .phrase b{color:var(--neon-2)}
+  .path{display:flex;gap:8px;align-items:center;font-family:'Space Mono',monospace;font-size:12px;flex-wrap:wrap}
+  .path .p{color:var(--lav)}
+  .path .p b{color:var(--white)}
+  .path .arr{color:var(--magenta)}
+
+  /* ---------- SKYLINE SIGNATURE ---------- */
+  .skyline{margin-top:22px;line-height:0}
+  .skyline svg{width:100%;height:76px;display:block}
+  .sky-line{stroke:var(--neon);stroke-width:1.6;fill:none;filter:drop-shadow(0 0 6px rgba(176,38,255,.9)) drop-shadow(0 0 16px rgba(176,38,255,.45))}
+  .sky-fill{fill:#0d0620}
+  .sky-win{fill:var(--neon-2);opacity:.85}
+  .sky-win.w2{animation:blink 3.2s ease-in-out infinite}
+  .sky-win.w3{animation:blink 4.1s ease-in-out infinite .8s}
+  @keyframes blink{0%,100%{opacity:.85}50%{opacity:.25}}
+  .sky-cap{
+    font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--lav-dim);text-align:center;
+    padding:10px 0 14px;
+  }
+
+  @media (max-width:1000px){
+    .flow{grid-template-columns:repeat(4,1fr)}
+    .step::after{display:none}
+  }
+  @media (max-width:820px){
+    .plans{grid-template-columns:1fr}
+    .flow{grid-template-columns:repeat(2,1fr)}
+    header{align-items:flex-start}
+    .entry{grid-template-columns:1fr}
+    .entry-left{border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:16px}
+    .entry-right .feats{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){.brand .logo{animation:none}.sky-win{animation:none !important}.plan{transition:none}}
+  @media print{
+    body{padding:12px 14px 0}
+    .plan:hover{transform:none}
+    @page{size:landscape;margin:7mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="kicker">Operação de vendas com creators</div>
+      <div class="logo">CIDADE DO <b>INFLUENCIADOR</b></div>
+      <div class="sub">Não somos uma agência. Somos uma <b>operação de vendas</b>: creators treinados, conteúdo que converte e gestão completa dentro do TikTok Shop.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">14 anos</div><div class="l">de marketing de influência</div></div>
+      <div class="stat"><div class="n">R$ 10M+</div><div class="l">faturados em 4 meses no TikTok Shop</div></div>
+      <div class="stat"><div class="n">50 mil+</div><div class="l">pedidos em 4 meses</div></div>
+      <div class="stat"><div class="n">36h</div><div class="l">recorde de live nacional</div></div>
+    </div>
+  </header>
+
+  <!-- OPERATION FLOW -->
+  <div class="section-label">// Como operamos a sua marca — 7 etapas</div>
+  <div class="flow">
+    <div class="step"><div class="num">01</div><div class="t">Jurídico</div><div class="d">Contrato</div></div>
+    <div class="step"><div class="num">02</div><div class="t">Financeiro</div><div class="d">Nota fiscal e pagamento</div></div>
+    <div class="step"><div class="num">03</div><div class="t">Onboard da marca</div><div class="d">Branding, produto-chefe, valores e margens</div></div>
+    <div class="step"><div class="num">04</div><div class="t">Validação de roteiros</div><div class="d">Briefings de viralização, copy e carrossel de oferta</div></div>
+    <div class="step"><div class="num">05</div><div class="t">Aprovar campanha</div><div class="d">Envio de produto, metas mensais, estoque e promoções</div></div>
+    <div class="step"><div class="num">06</div><div class="t">Coordenação de post</div><div class="d">Cobrança e validação da estratégia post a post</div></div>
+    <div class="step"><div class="num">07</div><div class="t">Relatório semanal</div><div class="d">Resultados e performance toda semana</div></div>
+  </div>
+
+  <!-- ENTRY PLAN -->
+  <div class="section-label">// Porta de entrada — contrato trimestral</div>
+  <div class="entry">
+    <div class="entry-badge">Comece por aqui</div>
+    <div class="entry-left">
+      <div class="ey">Plano de entrada</div>
+      <div class="name">Violet Start</div>
+      <div class="verb">A porta de entrada para <b>testar</b> a operação — sem compromisso anual</div>
+      <div class="price"><span class="cur">R$</span><span class="val">50k</span><span class="per">/ 3 meses</span></div>
+      <div class="comm-line">+ <b>comissão mínima de 15%</b> sobre a venda dos produtos</div>
+    </div>
+    <div class="entry-right">
+      <ul class="feats">
+        <li><strong>Mesma operação do plano Violet</strong></li>
+        <li>Distribuição de <strong>até 40 press kits</strong></li>
+        <li class="plus"><strong>2 lives de 4h por mês</strong> — 6 lives no trimestre (<strong>24h ao vivo</strong>)</li>
+        <li>Ativação e curadoria de creators</li>
+        <li>Gestão de campanhas e afiliados</li>
+        <li>Direcionamento estratégico de conteúdo</li>
+        <li>Otimização do perfil e da oferta</li>
+      </ul>
+      <div class="fit">Ideal para provar o canal em 3 meses antes de migrar para um plano anual.</div>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+  <div class="section-label">// Planos anuais — mesma operação, velocidades diferentes</div>
+  <div class="plans">
+
+    <!-- VIOLET -->
+    <div class="plan">
+      <div class="ey">Plano 01</div>
+      <div class="name">Violet</div>
+      <div class="verb">Para <b>testar</b> o potencial da marca no TikTok</div>
+      <div class="price"><span class="cur">R$</span><span class="val">10k</span><span class="per">/mês</span></div>
+      <div class="comm-line">+ <b>comissão</b> sobre as vendas</div>
+      <div class="divider"></div>
+      <ul class="feats">
+        <li><strong>Ativação e curadoria</strong> de creators</li>
+        <li>Distribuição de <strong>até 80 press kits</strong></li>
+        <li>Gestão de campanhas e <strong>afiliados</strong></li>
+        <li>Direcionamento estratégico de conteúdo</li>
+        <li>Otimização do perfil e da oferta</li>
+        <li>Ajustes contínuos de conversão</li>
+      </ul>
+      <div class="build">
+        <div class="bl">O que você constrói</div>
+        <div class="bv">Validação do produto no canal · primeiros resultados e aprendizado</div>
+      </div>
+      <div class="fit">Indicado para marcas que ainda estão testando o potencial no TikTok.</div>
+    </div>
+
+    <!-- PURPLE -->
+    <div class="plan feat">
+      <div class="badge">Mais escolhido</div>
+      <div class="ey">Plano 02</div>
+      <div class="name">Purple</div>
+      <div class="verb">Para <b>crescer</b> e vender todos os dias</div>
+      <div class="price"><span class="cur">R$</span><span class="val">17k</span><span class="per">/mês</span></div>
+      <div class="comm-line">+ <b>comissão</b> sobre as vendas</div>
+      <div class="divider"></div>
+      <ul class="feats">
+        <li>Ativação e curadoria de creators</li>
+        <li>Gestão de campanhas e afiliados</li>
+        <li>Direcionamento estratégico de conteúdo</li>
+        <li>Otimização do perfil e da oferta</li>
+        <li>Ajustes contínuos de conversão</li>
+        <li class="plus"><strong>90 vídeos mensais</strong> focados em conversão</li>
+        <li class="plus"><strong>4 lives mensais</strong> (mín. 1h cada)</li>
+        <li class="plus">Operação ativa com creators</li>
+        <li class="plus">Otimizações semanais com foco em volume</li>
+      </ul>
+      <div class="build">
+        <div class="bl">O que você constrói</div>
+        <div class="bv">Vendas recorrentes · consistência de faturamento · base de creators ativos</div>
+      </div>
+      <div class="fit">O plano mais escolhido por marcas que já querem vender todos os dias.</div>
+    </div>
+
+    <!-- INDIGO -->
+    <div class="plan">
+      <div class="ey">Plano 03</div>
+      <div class="name">Indigo</div>
+      <div class="verb">Para <b>liderar</b> a categoria e ganhar mercado</div>
+      <div class="price"><span class="cur">R$</span><span class="val">30k</span><span class="per">/mês</span></div>
+      <div class="comm-line">+ <b>comissão</b> sobre as vendas</div>
+      <div class="divider"></div>
+      <ul class="feats">
+        <li>Ativação e curadoria de creators</li>
+        <li>Gestão de campanhas e afiliados</li>
+        <li>Direcionamento estratégico de conteúdo</li>
+        <li>Otimização do perfil e da oferta</li>
+        <li>Ajustes contínuos de conversão</li>
+        <li>Operação ativa com creators</li>
+        <li class="plus"><strong>20 lives mensais</strong> (5 por semana)</li>
+        <li class="plus">Conteúdo diário — <strong>5 vídeos por dia</strong></li>
+        <li class="plus">Escala agressiva de afiliados</li>
+        <li class="plus">Otimização diária · foco total em <strong>GMV</strong></li>
+      </ul>
+      <div class="build">
+        <div class="bl">O que você constrói</div>
+        <div class="bv">Canal de vendas sólido e previsível · escala acelerada · domínio no TikTok Shop</div>
+      </div>
+      <div class="fit">Indicado para marcas que querem crescer rápido e ganhar mercado.</div>
+    </div>
+
+  </div>
+
+  <!-- CLOSER -->
+  <div class="closer">
+    <div class="phrase">A diferença entre os planos não é o que fazemos — é a <b>velocidade</b> com que a sua marca cresce.</div>
+    <div class="path">
+      <span class="p"><b>Start</b> entrar</span><span class="arr">→</span>
+      <span class="p"><b>Violet</b> testar</span><span class="arr">→</span>
+      <span class="p"><b>Purple</b> crescer</span><span class="arr">→</span>
+      <span class="p"><b>Indigo</b> liderar</span>
+    </div>
+  </div>
+
+  <!-- SKYLINE SIGNATURE -->
+  <div class="skyline" aria-hidden="true">
+    <svg viewBox="0 0 1420 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="sky-fill" d="M0,90 L0,58 L60,58 L60,40 L110,40 L110,62 L170,62 L170,30 L200,30 L200,22 L230,22 L230,62 L300,62 L300,48 L360,48 L360,66 L420,66 L420,36 L455,36 L455,26 L490,26 L490,60 L560,60 L560,44 L620,44 L620,64 L690,64 L690,18 L715,18 L715,10 L745,10 L745,18 L770,18 L770,64 L840,64 L840,46 L900,46 L900,62 L960,62 L960,34 L995,34 L995,24 L1030,24 L1030,60 L1100,60 L1100,42 L1160,42 L1160,66 L1220,66 L1220,32 L1255,32 L1255,50 L1310,50 L1310,60 L1360,60 L1360,46 L1420,46 L1420,90 Z"/>
+      <path class="sky-line" d="M0,58 L60,58 L60,40 L110,40 L110,62 L170,62 L170,30 L200,30 L200,22 L230,22 L230,62 L300,62 L300,48 L360,48 L360,66 L420,66 L420,36 L455,36 L455,26 L490,26 L490,60 L560,60 L560,44 L620,44 L620,64 L690,64 L690,18 L715,18 L715,10 L745,10 L745,18 L770,18 L770,64 L840,64 L840,46 L900,46 L900,62 L960,62 L960,34 L995,34 L995,24 L1030,24 L1030,60 L1100,60 L1100,42 L1160,42 L1160,66 L1220,66 L1220,32 L1255,32 L1255,50 L1310,50 L1310,60 L1360,60 L1360,46 L1420,46"/>
+      <g>
+        <rect class="sky-win"    x="182" y="38" width="6" height="6"/>
+        <rect class="sky-win w2" x="210" y="30" width="6" height="6"/>
+        <rect class="sky-win w3" x="432" y="44" width="6" height="6"/>
+        <rect class="sky-win"    x="466" y="34" width="6" height="6"/>
+        <rect class="sky-win w2" x="700" y="26" width="6" height="6"/>
+        <rect class="sky-win"    x="724" y="18" width="6" height="6"/>
+        <rect class="sky-win w3" x="752" y="26" width="6" height="6"/>
+        <rect class="sky-win"    x="972" y="42" width="6" height="6"/>
+        <rect class="sky-win w2" x="1006" y="32" width="6" height="6"/>
+        <rect class="sky-win w3" x="1232" y="40" width="6" height="6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sky-cap">Cidade do Influenciador · Apresentação Comercial</div>
+
+</div>
+</body>
+</html>
